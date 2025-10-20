@@ -1,0 +1,8 @@
+.idea/
+/.venv/
+
+config.py
+test.py
+
+/profile/
+/proxy_auth/
