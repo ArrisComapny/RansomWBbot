@@ -6,7 +6,7 @@ from typing import Generator
 
 from database.models import Card
 from web_driver.wd import WebDriver
-from config import PROXY, CHANGE_PROXY_URL
+from config import PROXY, CHANGE_PROXY_URL, TEST_PHONE, TEST_CARD
 from proxy.new_proxy_ip import new_proxy_ip
 
 
@@ -45,12 +45,12 @@ gen_name = name_generator("russian_names.txt")
 
 
 def main():
-    phone = "79322181176"
-    card = Card(card_number='4400567898485869',
-                cardholder_name='Cardholder Name',
-                expiration_month='12',
-                expiration_year='25',
-                cvv='123')
+    phone = TEST_PHONE
+    card = Card(card_number=TEST_CARD.get('card_number'),
+                cardholder_name=TEST_CARD.get('cardholder_name'),
+                expiration_month=TEST_CARD.get('expiration_month'),
+                expiration_year=TEST_CARD.get('expiration_year'),
+                cvv=TEST_CARD.get('cvv'))
     user_agent = next(gen_user_agent)
     name, gender = next(gen_name)
 
